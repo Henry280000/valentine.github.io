@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Valentine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #E55975 0%, #F5A4AF 50%, #FDE4E8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Corazones flotantes de fondo */
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 30px;
+            animation: float 6s infinite;
+            filter: drop-shadow(0 0 3px rgba(229, 89, 117, 0.3));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #e74c3c;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .emoji {
+            font-size: 5em;
+            margin: 20px auto;
+            animation: pulse 1.5s infinite;
+            max-width: 300px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .emoji .tenor-gif-embed {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .question {
+            font-size: 1.8em;
+            color: #333;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 40px;
+            height: 100px;
+            position: relative;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #btnSi {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        #btnSi:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        #btnNo {
+            background: linear-gradient(135deg, #F9C5CD 0%, #FDE4E8 100%);
+            color: #8B4558;
+            position: relative;
+            z-index: 1000;
+            border: 2px solid #F5A4AF;
+            transition: all 0.3s ease;
+        }
+
+        #btnNo.moviendo {
+            position: fixed;
+        }
+
+        .resultado {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .resultado img, .gif-container {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .gif-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .resultado h2 {
+            color: #e74c3c;
+            font-size: 2.5em;
+            margin: 20px 0;
+        }
+
+        .resultado p {
+            color: #333;
+            font-size: 1.3em;
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones flotantes -->
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="container">
+        <!-- Contenido inicial -->
+        <div id="pregunta">
+            <div class="emoji">
+                <div class="tenor-gif-embed" data-postid="20341232" data-share-method="host" data-aspect-ratio="0.73125" data-width="100%">
+                    <a href="https://tenor.com/view/bemy-valentine-will-you-be-gif-20341232">Bemy Valentine GIF</a> from <a href="https://tenor.com/search/bemy-gifs">Bemy GIFs</a>
+                </div>
+            </div>
+            <h1>¡Hola preciosa!</h1>
+            <p class="question"> Will you be my valentine? 💕</p>
+            
+            <div class="buttons">
+                <button id="btnSi">¡SÍ! </button>
+                <button id="btnNo">No</button>
+            </div>
+        </div>
+
+        <!-- Resultado cuando dice SÍ -->
+        <div id="resultado" class="resultado">
+            <h2>¡Bien, que bueno que le diste al sí! 💕</h2>
+            <div class="gif-container">
+                <div class="tenor-gif-embed" data-postid="5263663343637391626" data-share-method="host" data-aspect-ratio="1.09211" data-width="100%">
+                    <a href="https://tenor.com/view/%EB%AA%A8%EC%B0%8C%EB%83%A5-gif-5263663343637391626">모찌냥 GIF</a> from <a href="https://tenor.com/search/%EB%AA%A8%EC%B0%8C%EB%83%A5-gifs">모찌냥 GIFs</a>
+                </div>
+            </div>
+            <p>¡Eres una personita muy especial para mi! ❤️</p>
+            <p>Te amo preciosa 💕</p>
+        </div>
+    </div>
+
+    <script>
+        const btnSi = document.getElementById('btnSi');
+        const btnNo = document.getElementById('btnNo');
+        const pregunta = document.getElementById('pregunta');
+        const resultado = document.getElementById('resultado');
+        let botonActivado = false;
+
+        // Función para mover el botón "No" cuando el cursor se acerca
+        function moverBotonNo(e) {
+            if (pregunta.classList.contains('hidden')) return;
+            
+            const btnRect = btnNo.getBoundingClientRect();
+            
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+            
+            const distance = Math.sqrt(
+                Math.pow(e.clientX - btnCenterX, 2) + 
+                Math.pow(e.clientY - btnCenterY, 2)
+            );
+            
+            // Si el cursor está cerca del botón (menos de 150px)
+            if (distance < 150) {
+                // Activar el modo movimiento
+                if (!botonActivado) {
+                    botonActivado = true;
+                    btnNo.classList.add('moviendo');
+                }
+                
+                // Calcular nuevas posiciones aleatorias en toda la pantalla
+                const maxX = window.innerWidth - btnRect.width - 20;
+                const maxY = window.innerHeight - btnRect.height - 20;
+                
+                let newX = Math.random() * maxX + 10;
+                let newY = Math.random() * maxY + 10;
+                
+                btnNo.style.left = newX + 'px';
+                btnNo.style.top = newY + 'px';
+            }
+        }
+
+        // Mover el botón continuamente cuando el mouse está en el área
+        document.addEventListener('mousemove', moverBotonNo);
+
+        // Prevenir clic en el botón "No"
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Activar modo movimiento si no está activado
+            if (!botonActivado) {
+                botonActivado = true;
+                btnNo.classList.add('moviendo');
+            }
+            // Mover el botón inmediatamente cuando intentan hacer clic
+            const btnRect = btnNo.getBoundingClientRect();
+            const maxX = window.innerWidth - btnRect.width - 20;
+            const maxY = window.innerHeight - btnRect.height - 20;
+            
+            btnNo.style.left = (Math.random() * maxX + 10) + 'px';
+            btnNo.style.top = (Math.random() * maxY + 10) + 'px';
+        });
+        
+        // Prevenir mousedown también
+        btnNo.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            // Activar modo movimiento si no está activado
+            if (!botonActivado) {
+                botonActivado = true;
+                btnNo.classList.add('moviendo');
+            }
+            const btnRect = btnNo.getBoundingClientRect();
+            const maxX = window.innerWidth - btnRect.width - 20;
+            const maxY = window.innerHeight - btnRect.height - 20;
+            
+            btnNo.style.left = (Math.random() * maxX + 10) + 'px';
+            btnNo.style.top = (Math.random() * maxY + 10) + 'px';
+        });
+
+        // Prevenir touch en móviles
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            // Activar modo movimiento si no está activado
+            if (!botonActivado) {
+                botonActivado = true;
+                btnNo.classList.add('moviendo');
+            }
+            const btnRect = btnNo.getBoundingClientRect();
+            const maxX = window.innerWidth - btnRect.width - 20;
+            const maxY = window.innerHeight - btnRect.height - 20;
+            
+            btnNo.style.left = (Math.random() * maxX + 10) + 'px';
+            btnNo.style.top = (Math.random() * maxY + 10) + 'px';
+        });
+
+        // Cuando hace clic en "SÍ"
+        btnSi.addEventListener('click', () => {
+            pregunta.classList.add('hidden');
+            resultado.style.display = 'block';
+            
+            // Crear más corazones celebrando
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.fontSize = (Math.random() * 40 + 30) + 'px';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 100);
+            }
+        });
+
+        // Mover el botón "No" aleatoriamente cada 2 segundos (solo si ya fue activado)
+        setInterval(() => {
+            if (!pregunta.classList.contains('hidden') && botonActivado) {
+                const btnRect = btnNo.getBoundingClientRect();
+                const maxX = window.innerWidth - btnRect.width - 20;
+                const maxY = window.innerHeight - btnRect.height - 20;
+                
+                btnNo.style.left = (Math.random() * maxX + 10) + 'px';
+                btnNo.style.top = (Math.random() * maxY + 10) + 'px';
+            }
+        }, 2000);
+    </script>
+    
+    <!-- Script de Tenor para el GIF -->
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+</body>
+</html>
